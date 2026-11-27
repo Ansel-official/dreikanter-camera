@@ -1,0 +1,23 @@
+{
+  "name": "Dreikanter Camera",
+  "short_name": "Dreikanter",
+  "description": "本地优先的摄影显影台。3D LUT、三面相机、插件，离线可用。",
+  "version": "1.0.0",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c0d0c",
+  "theme_color": "#0c0d0c",
+  "lang": "zh-CN",
+  "categories": ["photo", "graphics", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "打开照片", "url": "./index.html?action=import" },
+    { "name": "相机", "url": "./index.html?camera=1" }
+  ]
+}

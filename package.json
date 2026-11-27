@@ -1,0 +1,15 @@
+{
+  "name": "dreikanter-camera",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dreikanter Camera — a quiet, local-first photography darkroom with 3D LUTs, tri-facet camera profiles, plugins, and no cloud.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node tools/serve.mjs 5177",
+    "serve": "node tools/serve.mjs 5177",
+    "test": "node tools/e2e.mjs",
+    "pack:win": "powershell -ExecutionPolicy Bypass -File platform/desktop/build.ps1",
+    "pack:apk": "powershell -ExecutionPolicy Bypass -File platform/android/build.ps1"
+  }
+}

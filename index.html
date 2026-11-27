@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0c0d0c">
+<meta name="description" content="Dreikanter Camera — 本地优先的摄影显影台。3D LUT、三面相机、插件，离线可用。">
+<title>Dreikanter Camera</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles/app.css">
+<link rel="stylesheet" href="styles/print.css" media="print">
+</head>
+<body>
+<div class="boot" id="boot">
+  <div class="boot-inner">
+    <div class="boot-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><path d="M24 4 45 42H24z" fill="none" stroke="currentColor"/><path d="M24 4 3 42h21z" fill="currentColor"/><path d="M24 28 45 42H24z" fill="none" stroke="currentColor"/></svg>
+    </div>
+    <div class="boot-word">Dreikanter Camera</div>
+    <div class="boot-rule"><span></span></div>
+    <div class="boot-meta"><span id="bootStatus">INITIALISING DARKROOM</span><span>V1.0</span></div>
+  </div>
+</div>
+
+<div class="app" id="app" aria-hidden="true">
+  <header class="topbar" id="topbar">
+    <div class="brand" data-action="home" role="button" tabindex="0" aria-label="回到相册">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 4 45 42H24z"/><path d="M24 4 3 42h21z"/><path d="M24 28 45 42H24z"/></svg>
+      </span>
+      <span class="brand-word">DREIKANTER<small>CAMERA</small></span>
+    </div>
+    <div class="doc-meta" id="docMeta">
+      <span class="doc-name" id="docName">未命名</span>
+      <span class="doc-sub" id="docSub">LOCAL DARKROOM</span>
+      <span class="save-dot" id="saveDot" title="已保存于本机"></span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" data-action="undo" id="undoBtn" title="撤销 · Ctrl Z" aria-label="撤销"></button>
+      <button class="icon-btn" data-action="redo" id="redoBtn" title="重做 · Ctrl Shift Z" aria-label="重做"></button>
+      <span class="top-sep" aria-hidden="true"></span>
+      <button class="text-btn compare-btn" data-action="compare" title="按住查看原图 · \">原图</button>
+      <button class="primary-btn export-btn" data-action="export">导出<span class="kbd">E</span></button>
+    </div>
+  </header>
+
+  <div class="workspace" id="workspace">
+    <nav class="rail" id="rail" aria-label="主导航"></nav>
+
+    <main class="stage-wrap">
+      <section class="stage" id="stage">
+        <div class="empty" id="emptyState">
+          <div class="empty-main">
+            <p class="eyebrow">A LOCAL DARKROOM · NO ACCOUNT</p>
+            <h1>照片停在这里，<br>其余的都让开。</h1>
+            <p class="empty-lede">一个安静、快速、离线优先的摄影显影台。拖进一张照片，用光线、颜色和一点颗粒把它做完。</p>
+            <div class="empty-actions">
+              <button class="primary-btn" data-action="import">打开照片<span class="kbd">O</span></button>
+              <button class="text-btn" data-action="demo">载入示例<span class="kbd">D</span></button>
+            </div>
+            <div class="demo-row" id="demoRow"></div>
+          </div>
+          <div class="empty-side">
+            <div class="empty-frame" aria-hidden="true">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <span class="frame-cross"></span>
+              <span class="frame-index">01 / DROP</span>
+            </div>
+            <div class="empty-specs">
+              <div><span>01</span><b>WebGL2</b><em>实时显影</em></div>
+              <div><span>02</span><b>3D LUT</b><em>三面相机</em></div>
+              <div><span>03</span><b>LOCAL</b><em>不上传 · 可离线</em></div>
+            </div>
+          </div>
+          <div class="empty-foot">
+            <span>支持 JPEG · PNG · WebP · AVIF</span>
+            <span>OPEN SOURCE / MIT</span>
+          </div>
+        </div>
+
+        <div class="viewer" id="viewer" hidden>
+          <canvas id="glCanvas" aria-label="照片预览"></canvas>
+          <div class="grid-overlay" id="gridOverlay" hidden></div>
+          <div class="stage-hud" id="stageHud">
+            <div class="hud-left">
+              <span class="hud-chip" id="zoomReadout">FIT</span>
+              <span class="hud-chip hud-muted" id="cloudChip">LOCAL</span>
+            </div>
+            <div class="hud-right">
+              <button class="hud-btn" data-action="zoom-out" title="缩小">−</button>
+              <button class="hud-btn" data-action="fit" title="适合窗口 · F">FIT</button>
+              <button class="hud-btn" data-action="zoom-in" title="放大">＋</button>
+              <span class="hud-hint">按住 <kbd>\</kbd> 看原图</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="camera-view" id="cameraView" hidden>
+          <div class="camera-canvas-wrap">
+            <video id="cameraVideo" playsinline muted></video>
+            <canvas id="cameraCanvas" aria-label="相机实时预览"></canvas>
+            <div class="camera-grid" id="cameraGrid" hidden></div>
+            <div class="camera-top">
+              <span class="live-dot"></span><span id="cameraName">CAMERA</span>
+              <span class="camera-rec" id="cameraSpec">—</span>
+            </div>
+            <div class="countdown" id="countdown" hidden></div>
+            <div class="camera-shutter-wrap">
+              <button class="camera-shutter" data-action="shutter" aria-label="拍摄"><span></span></button>
+            </div>
+            <div class="camera-bottom">
+              <div class="camera-strip">
+                <label class="camera-control"><span>镜头</span><select id="cameraDevice"></select></label>
+                <label class="camera-control"><span>定时</span><select id="cameraTimer"><option value="0">关</option><option value="2">2s</option><option value="5">5s</option><option value="10">10s</option></select></label>
+                <label class="camera-control"><span>曝光</span><input id="cameraExposure" type="range" min="-2" max="2" step="0.1" value="0" disabled><b id="cameraExposureValue">—</b></label>
+                <button class="camera-icon-btn" data-action="camera-grid" title="网格">GRID</button>
+                <button class="camera-icon-btn" data-action="camera-mirror" title="镜像">MIRROR</button>
+                <button class="camera-icon-btn" data-action="camera-torch" title="补光">TORCH</button>
+                <button class="camera-icon-btn" data-action="camera-close" title="关闭相机 · Esc">CLOSE</button>
+              </div>
+              <div class="camera-note" id="cameraNote">实时显影使用当前外观；拍照保留原片，之后再冲洗。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drop-veil" id="dropVeil" hidden>
+          <div class="drop-veil-inner"><span class="drop-icon"></span><b>松手，放进暗房</b><em>JPEG · PNG · WebP · AVIF</em></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="inspector" id="inspector" aria-label="调整面板"></aside>
+  </div>
+
+  <footer class="filmstrip" id="filmstrip" aria-label="胶片条"></footer>
+  <div class="statusbar" id="statusbar"></div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toasts" aria-live="polite"></div>
+
+<input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/*" multiple hidden>
+<input id="lutInput" type="file" accept=".cube,text/plain" hidden>
+<input id="pluginInput" type="file" accept=".js,text/javascript" hidden>
+<input id="presetInput" type="file" accept=".json,application/json" hidden>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
