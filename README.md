@@ -64,21 +64,21 @@ v1.0 提供 **Windows EXE、Android APK 和浏览器/PWA 三种形态**。界面
 ## 获取与打开
 
 ### Windows 10 / 11（EXE）
+下载 [Dreikanter-Camera-1.0.0-win-x64.zip](https://github.com/Ansel-official/dreikanter-camera/releases/download/v1.0.0/Dreikanter-Camera-1.0.0-win-x64.zip)（2.2 MB）。
+
 ```text
-dist\Dreikanter-Camera-1.0.0-win-x64.zip（2.2 MB）
-  └─ Dreikanter Camera\
-       ├─ Dreikanter Camera.exe
-       ├─ app\
-       ├─ data\webview2\
-       └─ ...
+Dreikanter Camera\
+  ├─ Dreikanter Camera.exe
+  ├─ app\
+  ├─ data\webview2\
+  └─ ...
 ```
 解压后双击 `Dreikanter Camera.exe`。这是便携版，不需要安装 Node/Electron；使用系统 WebView2 运行时（Windows 10/11 一般自带）。数据默认保存在程序目录 `data\webview2\`，移动整个文件夹即可带走。已在本机 Windows 10 19045 上实际启动、载入示例并确认 WebGL2 渲染。
 
 ### Android（APK）
-```text
-dist\android\Dreikanter-Camera-1.0.0-android.apk（2.56 MB）
-```
-侧载安装，`minSdk 24 / targetSdk 34`。当前为调试签名构建，适合本地测试与自用；用于上架需要替换为你自己的签名。
+下载 [Dreikanter-Camera-1.0.0-android.apk](https://github.com/Ansel-official/dreikanter-camera/releases/download/v1.0.0/Dreikanter-Camera-1.0.0-android.apk)（2.56 MB）。
+
+侧载安装，`minSdk 24 / targetSdk 34`。当前为调试签名构建，适合本地测试与自用；用于上架需要替换为你自己的签名。所有构建产物与 SHA256 见 [Releases](https://github.com/Ansel-official/dreikanter-camera/releases/tag/v1.0.0)。
 
 > 当前构建环境没有连接 Android 真机/模拟器，APK 已完成 `aapt2` 打包、`zipalign` 和 `apksigner` 校验，但未做真机安装验证。相机、文件选择器与保存路径均为 Android WebView 标准实现。
 

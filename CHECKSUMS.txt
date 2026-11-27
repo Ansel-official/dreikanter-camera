@@ -1,5 +1,5 @@
 ﻿Dreikanter Camera 1.0.0 — SHA256
 
-f5615e49582d34145f959ff8ccd0f491159196475126d38b6d397afa823c7a29  Dreikanter-Camera-1.0.0-win-x64.zip  (2264560 bytes)
+6438be213543652d05d968928247408b610c6fff1b9063a43a551db5b7be4a7d  Dreikanter-Camera-1.0.0-win-x64.zip  (2264659 bytes)
 769c7404aa63c64b35fcfcd4f17815bad2694034abd0f5eb8c857425c44171d6  Dreikanter-Camera-1.0.0-android.apk  (2682099 bytes)
-137fde5acb6575085564d3c2f98debc8266201816e285a642d7c8bb340ad2d02  Dreikanter Camera.exe  (29184 bytes)
+0dbcf8081d9ad5c1ac9d9da21c236a1b3b1a72fe14155320b52c14fd002fdd9a  Dreikanter Camera.exe  (29184 bytes)
